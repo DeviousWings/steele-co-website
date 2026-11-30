@@ -53,7 +53,7 @@ export default function Navbar({ activeTab, setActiveTab, onOpenQuote }) {
         <div className="flex items-center gap-3">
           <span className="flex items-center gap-1.5 text-emerald font-bold">
             <span className="w-2 h-2 rounded-full bg-emerald animate-pulse" />
-            Private cloud, installed in your home
+            Local cybersecurity & IT — private systems on your network
           </span>
           <span className="text-hairline">|</span>
           <span className="text-gold font-bold">Zero third-party trackers</span>
@@ -75,7 +75,7 @@ export default function Navbar({ activeTab, setActiveTab, onOpenQuote }) {
               STEELE TECH.
               <span className="text-cyan text-xs px-1.5 py-0.5 border border-cyan/30 rounded bg-cyan/10">HARDWARE</span>
             </div>
-            <div className="text-[10px] text-muted tracking-widest uppercase">Sovereign Data Infrastructure</div>
+            <div className="text-[10px] text-muted tracking-widest uppercase">Cybersecurity · IT · On-Prem Systems</div>
           </div>
         </div>
 
