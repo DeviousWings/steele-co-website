@@ -17,20 +17,22 @@ export default function Home({ setActiveTab }) {
         <div className="lg:col-span-7 space-y-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan/10 border border-cyan/30 text-cyan text-xs font-semibold">
             <HomeIcon className="w-3.5 h-3.5" />
-            <span>PRIVATE HOME CLOUD // BUILT & INSTALLED FOR YOU</span>
+            <span>LOCAL CYBERSECURITY & IT // NETWORK + PRIVATE SYSTEMS</span>
           </div>
 
           <h1 className="text-3xl lg:text-5xl font-black tracking-tight leading-tight uppercase text-white">
-            Your own private cloud, <br className="hidden sm:inline" />
+            Your local cybersecurity & IT partner.
+            <br className="hidden sm:inline" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan via-white to-cyan">
-              installed in your home.
+              Private systems, on your network.
             </span>
           </h1>
 
           <p className="text-muted text-base leading-relaxed">
-            Steele TECH. builds and installs on-prem personal cloud hardware — private backup, network-wide
-            ad blocking, and local smart home control — so your photos, files, and camera feeds stay on your
-            property instead of someone else's servers. One-time, published pricing. No required subscription.
+            Steele TECH. is the local cybersecurity and IT resource that also designs and installs on-prem
+            infrastructure — private backup, network-wide ad blocking, segmented networks, and local control
+            — so your files, photos, and camera feeds stay on your property instead of someone else's
+            servers. Fixed, published pricing. No required subscription.
           </p>
 
           <div className="flex flex-wrap gap-4 pt-2">
@@ -57,32 +59,32 @@ export default function Home({ setActiveTab }) {
 
       {/* Who it's for */}
       <section className="space-y-6">
-        <SectionHead kicker="// WHO IT'S FOR" title="For households that want their data at home" />
+        <SectionHead kicker="// WHO IT'S FOR" title="Homes and small operations that want control" />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Card title="Families" desc="Keep photos, videos, and important documents backed up on a drive you own — not in a monthly cloud plan." />
-          <Card title="Home offices" desc="Small office / home office setups that need private file storage and a segmented, ad-free network." />
-          <Card title="Privacy-minded tinkerers" desc="People who want local smart home control and even private, offline AI — without cloud logins." />
+          <Card title="Home offices & small teams" desc="Private file storage, segmented networks, and ad-free browsing without handing data to a third party." />
+          <Card title="Privacy-minded operators" desc="People and local businesses that want local smart home or office control — and systems that stay offline when needed." />
         </div>
       </section>
 
       {/* What you get */}
       <section className="space-y-6">
-        <SectionHead kicker="// WHAT YOU GET" title="Real hardware, set up and working" />
+        <SectionHead kicker="// WHAT YOU GET" title="Real hardware, designed and installed" />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Benefit icon={HardDrive} title="Private backup" desc="Mirrored drive storage (4TB–16TB) in your home, so one drive failing doesn't lose your files." />
+          <Benefit icon={HardDrive} title="Private backup" desc="Mirrored drive storage (4TB–16TB) on your network, so one drive failing doesn't lose your files." />
           <Benefit icon={ShieldCheck} title="Ad & tracker blocking" desc="Every Desk Node includes a Raspberry Pi 5 running AdGuard Home that blocks ads network-wide." />
-          <Benefit icon={HomeIcon} title="Local smart home" desc="Optional Home Assistant hub that runs your devices locally with zero cloud telemetry." />
+          <Benefit icon={HomeIcon} title="Local control" desc="Optional Home Assistant hub that runs devices locally with zero cloud telemetry." />
           <Benefit icon={Server} title="Room to grow" desc="Step up to SOHO Vault (multi-VLAN office infrastructure) or Home Core (local AI / LLMs)." />
         </div>
       </section>
 
       {/* How it works */}
       <section id="how-it-works" className="bg-surface border border-hairline rounded-xl p-6 lg:p-8 space-y-6 scroll-mt-24">
-        <SectionHead kicker="// HOW IT WORKS" title="Three steps to a private home cloud" />
+        <SectionHead kicker="// HOW IT WORKS" title="Three steps to a private system on your network" />
         <ol className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Step n="1" title="Pick a plan" desc="Choose Desk Node, SOHO Vault, or Home Core and configure storage and add-ons with live pricing." />
           <Step n="2" title="Request a quote" desc="Send your configuration. You get a fixed price based on published hardware and labor rates." />
-          <Step n="3" title="We build & install" desc="We assemble, configure, and test the system on-site. It's yours — hardware, data, and keys." />
+          <Step n="3" title="We design, build & install" desc="We assemble, configure, and test the system on-site. It's yours — hardware, data, and keys." />
         </ol>
         <button onClick={() => setActiveTab('tiers')} className={primaryBtn + ' w-fit'}>
           <span>Configure Your System</span>
@@ -149,9 +151,9 @@ export default function Home({ setActiveTab }) {
 
       {/* Closing CTA */}
       <section className="bg-panel border border-cyan/30 rounded-xl p-8 lg:p-12 text-center space-y-5">
-        <h2 className="text-2xl lg:text-4xl font-black uppercase text-white">Keep your data on your property.</h2>
+        <h2 className="text-2xl lg:text-4xl font-black uppercase text-white">Keep your data on your network.</h2>
         <p className="text-muted text-sm max-w-2xl mx-auto">
-          Pick a plan, get a fixed quote, and we'll install a private home cloud you fully own.
+          Start with a Desk Node or larger system. Fixed quote, built and installed by your local cybersecurity & IT partner.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
           <button onClick={() => setActiveTab('tiers')} className={primaryBtn}>
