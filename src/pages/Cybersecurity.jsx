@@ -1,4 +1,5 @@
 import { ChevronRight } from 'lucide-react'
+import CarePlanCards from '../components/CarePlanCards'
 
 const primaryBtn =
   'bg-cyan text-obsidian font-bold px-6 py-3.5 rounded text-xs uppercase tracking-wider hover:bg-cyan/80 transition-all shadow-[0_0_20px_rgba(0,229,255,0.3)] flex items-center gap-2'
@@ -34,6 +35,17 @@ export default function Cybersecurity({ onOpenQuote }) {
             <p className="text-xs text-muted">Disable unused services, close unnecessary ports, and remove easy targets.</p>
           </div>
         </div>
+      </section>
+
+      <section className="space-y-6">
+        <div className="space-y-2">
+          <div className="text-xs text-cyan font-bold uppercase tracking-widest">Zero-Trust Infrastructure Maintenance</div>
+          <h2 className="text-xl lg:text-2xl font-bold uppercase text-white">We maintain the furnace. You hold the keys.</h2>
+          <p className="text-sm text-muted max-w-3xl">
+            Physical ownership shouldn&apos;t mean taking on a second job as a sysadmin. Get enterprise-grade uptime with 100% data privacy.
+          </p>
+        </div>
+        <CarePlanCards onRequestQuote={onOpenQuote} />
       </section>
 
       <section className="bg-panel border border-cyan/30 rounded-xl p-6 space-y-4">

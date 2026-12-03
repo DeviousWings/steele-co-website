@@ -108,7 +108,7 @@ export default function App() {
           />
         )}
         {activeTab === 'ai-consulting' && <AiConsulting />}
-        {activeTab === 'network-architecture' && <NetworkArchitecture onOpenQuote={openQuote} />}
+        {activeTab === 'network-architecture' && <NetworkArchitecture onRequestQuote={handleOpenQuoteWithConfig} />}
         {activeTab === 'cybersecurity' && <Cybersecurity onOpenQuote={openQuote} />}
         {activeTab === 'local-backup' && <LocalBackup setActiveTab={setActiveTab} />}
         {activeTab === 'scoped-support' && <ScopedSupport setActiveTab={setActiveTab} />}
