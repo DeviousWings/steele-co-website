@@ -3,14 +3,14 @@ import { ChevronRight } from 'lucide-react'
 const primaryBtn =
   'bg-cyan text-obsidian font-bold px-6 py-3.5 rounded text-xs uppercase tracking-wider hover:bg-cyan/80 transition-all shadow-[0_0_20px_rgba(0,229,255,0.3)] flex items-center gap-2'
 
-export default function Cybersecurity({ setActiveTab }) {
+export default function Cybersecurity({ onOpenQuote }) {
   return (
     <div className="max-w-7xl mx-auto px-4 lg:px-8 py-8 lg:py-12 space-y-12">
       <div className="border-b border-hairline pb-6 space-y-2">
         <div className="text-xs text-cyan font-bold uppercase tracking-widest">Services</div>
-        <h1 className="text-3xl lg:text-4xl font-black uppercase text-white">Cybersecurity</h1>
+        <h1 className="text-3xl lg:text-4xl font-black uppercase text-white">IT and Cybersecurity</h1>
         <p className="text-sm text-muted max-w-3xl">
-          Harden, control access, reduce attack surface, and defend what’s running on your network.
+          IT and cybersecurity for the systems on your network — harden configs, control access, and reduce what an attacker can reach.
         </p>
       </div>
 
@@ -39,17 +39,13 @@ export default function Cybersecurity({ setActiveTab }) {
       <section className="bg-panel border border-cyan/30 rounded-xl p-6 space-y-4">
         <h2 className="text-lg font-bold uppercase text-white">How this differs from Network Architecture</h2>
         <p className="text-sm text-muted">
-          Network Architecture designs the structure and segmentation. Cybersecurity is the defense layer — hardening configs, access controls, and reducing what an attacker can reach. Architecture is the foundation; this is locking the doors.
+          Network Architecture designs the structure and segmentation. IT and Cybersecurity is the defense layer — hardening configs, access controls, and reducing what an attacker can reach. Architecture is the foundation; this is locking the doors.
         </p>
-        <button onClick={() => setActiveTab('network-architecture')} className={primaryBtn}>
-          <span>See Network Architecture</span>
-          <ChevronRight className="w-4 h-4" />
-        </button>
       </section>
 
       <div className="text-center">
-        <button onClick={() => setActiveTab('discovery-call')} className={primaryBtn}>
-          <span>Book a Discovery Call</span>
+        <button type="button" onClick={onOpenQuote} className={primaryBtn + ' w-fit mx-auto'}>
+          <span>Get a Quote</span>
           <ChevronRight className="w-4 h-4" />
         </button>
       </div>

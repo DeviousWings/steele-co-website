@@ -1,5 +1,6 @@
 import React from 'react'
 import { Server, Shield, Terminal, Cpu, FileText } from 'lucide-react'
+import { AI_CONSULTANT_URL } from '../data/siteLinks'
 
 export default function Footer({ onOpenDraft, onOpenContract, onOpenQuote, setActiveTab }) {
   const handleNav = (tabId) => {
@@ -81,9 +82,14 @@ export default function Footer({ onOpenDraft, onOpenContract, onOpenQuote, setAc
                 </button>
               </li>
               <li>
-                <button onClick={() => handleNav('ai-consulting')} className="hover:text-white transition-colors text-left">
-                  AI Consulting <span className="text-[10px] text-cyan-400 font-mono">(Steele AI)</span>
-                </button>
+                <a
+                  href={AI_CONSULTANT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors text-left"
+                >
+                  AI Consulting <span className="text-[10px] text-cyan-400 font-mono">(Steele AI) ↗</span>
+                </a>
               </li>
               <li>
                 <button onClick={() => handleNav('tiers')} className="hover:text-white transition-colors text-left">
