@@ -1,6 +1,7 @@
-import { Brain, CheckCircle, ChevronRight, HardDrive, Home as HomeIcon, Lock, Server, ShieldCheck, Wrench } from 'lucide-react'
+import { CheckCircle, ChevronRight, HardDrive, Home as HomeIcon, Lock, Server, ShieldCheck, Wrench } from 'lucide-react'
 import TerminalMonitor from '../components/TerminalMonitor'
 import CloudRoiCalculator from '../components/CloudRoiCalculator'
+import { AI_CONSULTANT_URL } from '../data/siteLinks'
 
 const primaryBtn =
   'bg-cyan text-obsidian font-bold px-6 py-3.5 rounded text-xs uppercase tracking-wider hover:bg-cyan/80 transition-all shadow-[0_0_20px_rgba(0,229,255,0.3)] flex items-center gap-2'
@@ -143,10 +144,15 @@ export default function Home({ setActiveTab }) {
           />
         </div>
 
-        <button onClick={() => setActiveTab('ai-consulting')} className={primaryBtn + ' w-fit'}>
+        <a
+          href={AI_CONSULTANT_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={primaryBtn + ' w-fit'}
+        >
           <span>Explore AI Consulting</span>
           <ChevronRight className="w-4 h-4" />
-        </button>
+        </a>
       </section>
 
       {/* Closing CTA */}
