@@ -11,7 +11,7 @@ const MAINTENANCE_OPTIONS = [
   { id: 'enterprise', label: 'Enterprise Care', monthly: 149, desc: 'Priority drive swap, cluster care & local AI tuning.' },
 ]
 
-export default function SovereignTiers({ onRequestQuote }) {
+export default function SovereignTiers({ onRequestQuote, embedded = false }) {
   const [selectedTier, setSelectedTier] = useState('tier1')
 
   const [build, setBuild] = useState({
@@ -46,11 +46,17 @@ export default function SovereignTiers({ onRequestQuote }) {
   const selectedPlan = MAINTENANCE_OPTIONS.find((m) => m.id === build.maintenancePlan)
   const tierName = TIERS.find((t) => t.id === build.tier)?.name
 
+  const Heading = embedded ? 'h2' : 'h1'
+
   return (
-    <div className="max-w-7xl mx-auto px-4 lg:px-8 py-8 lg:py-12 space-y-12">
-      <div className="border-b border-hairline pb-6 space-y-2">
-        <div className="text-xs text-cyan font-bold uppercase tracking-widest">Plans & Pricing</div>
-        <h1 className="text-3xl font-black uppercase text-white">Pick the plan that fits your home</h1>
+    <div className={embedded ? 'space-y-12' : 'max-w-7xl mx-auto px-4 lg:px-8 py-8 lg:py-12 space-y-12'}>
+      <div className={embedded ? 'space-y-2' : 'border-b border-hairline pb-6 space-y-2'}>
+        <div className="text-xs text-cyan font-bold uppercase tracking-widest">
+          {embedded ? 'Server options' : 'Plans & Pricing'}
+        </div>
+        <Heading className={`${embedded ? 'text-xl font-bold' : 'text-3xl font-black'} uppercase text-white`}>
+          Pick the plan that fits your home
+        </Heading>
         <p className="text-xs text-muted max-w-3xl">
           Transparent fixed-rate pricing. Every package includes custom length cable trimming, thermal
           testing, acoustic dampening, and full root hardware access.

@@ -1,13 +1,10 @@
 import { Brain, ChevronRight, Cpu, Lock, MessageSquare, Shield, Terminal, Wrench } from 'lucide-react'
+import { AI_CONSULTANT_URL } from '../data/siteLinks'
 
 const primaryBtn =
   'bg-cyan text-obsidian font-bold px-6 py-3.5 rounded text-xs uppercase tracking-wider hover:bg-cyan/80 transition-all shadow-[0_0_20px_rgba(0,229,255,0.3)] flex items-center gap-2'
-const secondaryBtn =
-  'bg-panel hover:bg-panel/70 text-slate-200 border border-hairline font-bold px-6 py-3.5 rounded text-xs uppercase tracking-wider transition-all flex items-center gap-2'
 
-const AI_CONSULTANT_URL = 'https://practical-intelligence-6m8.madethis.app/'
-
-export default function AiConsulting({ setActiveTab }) {
+export default function AiConsulting() {
   return (
     <div className="max-w-7xl mx-auto px-4 lg:px-8 py-8 lg:py-12 space-y-16">
       {/* Hero */}
@@ -40,9 +37,6 @@ export default function AiConsulting({ setActiveTab }) {
             <span>Request a Consultation</span>
             <ChevronRight className="w-4 h-4" />
           </a>
-          <button onClick={() => setActiveTab('tiers')} className={secondaryBtn}>
-            <span>View Hardware Plans</span>
-          </button>
         </div>
       </div>
 
@@ -116,9 +110,6 @@ export default function AiConsulting({ setActiveTab }) {
             <span>Request a Consultation</span>
             <ChevronRight className="w-4 h-4" />
           </a>
-          <button onClick={() => setActiveTab('home')} className={secondaryBtn}>
-            <span>Back to Home</span>
-          </button>
         </div>
       </section>
     </div>

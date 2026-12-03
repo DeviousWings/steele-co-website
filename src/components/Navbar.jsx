@@ -1,11 +1,19 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { Server, Shield, ChevronDown, ChevronUp } from 'lucide-react'
+import { Server, Shield, ChevronDown, ChevronUp, ExternalLink } from 'lucide-react'
+import { AI_CONSULTANT_URL } from '../data/siteLinks'
 
 const NAV_STRUCTURE = [
   { id: 'home', type: 'link', label: 'Home', mobileLabel: 'Home' },
-  { id: 'tiers', type: 'link', label: 'Plans & Pricing', mobileLabel: 'Plans' },
+  {
+    id: 'services',
+    label: 'Services',
+    items: [
+      { id: 'ai', label: 'AI', mobileLabel: 'AI', href: AI_CONSULTANT_URL },
+      { id: 'network-architecture', label: 'Network Architecture', mobileLabel: 'Network Architecture' },
+      { id: 'cybersecurity', label: 'IT and Cybersecurity', mobileLabel: 'IT and Cybersecurity' },
+    ],
+  },
   { id: 'faq', type: 'link', label: 'FAQ', mobileLabel: 'FAQ' },
-  { id: 'ai-consulting', type: 'link', label: 'AI Consulting', mobileLabel: 'AI' },
   { id: 'about', type: 'link', label: 'About', mobileLabel: 'About' },
   {
     id: 'learn',
@@ -53,7 +61,7 @@ export default function Navbar({ activeTab, setActiveTab, onOpenQuote }) {
         <div className="flex items-center gap-3">
           <span className="flex items-center gap-1.5 text-emerald font-bold">
             <span className="w-2 h-2 rounded-full bg-emerald animate-pulse" />
-            Private cloud, installed in your home
+            Local cybersecurity & IT — private systems on your network
           </span>
           <span className="text-hairline">|</span>
           <span className="text-gold font-bold">Zero third-party trackers</span>
@@ -75,7 +83,7 @@ export default function Navbar({ activeTab, setActiveTab, onOpenQuote }) {
               STEELE TECH.
               <span className="text-cyan text-xs px-1.5 py-0.5 border border-cyan/30 rounded bg-cyan/10">HARDWARE</span>
             </div>
-            <div className="text-[10px] text-muted tracking-widest uppercase">Sovereign Data Infrastructure</div>
+            <div className="text-[10px] text-muted tracking-widest uppercase">Cybersecurity · IT · On-Prem Systems</div>
           </div>
         </div>
 
@@ -120,19 +128,43 @@ export default function Navbar({ activeTab, setActiveTab, onOpenQuote }) {
                 </button>
                 {isOpen && (
                   <div className="absolute left-0 mt-2 w-72 bg-panel border border-hairline rounded shadow-2xl py-2 z-50 animate-in fade-in duration-150">
-                    {group.items.map((item) => (
-                      <button
-                        key={item.id}
-                        onClick={() => handleSelectTab(item.id)}
-                        className={`w-full text-left px-4 py-2.5 text-xs transition-colors flex items-center justify-between ${
-                          activeTab === item.id
-                            ? 'bg-surface text-cyan font-bold border-l-2 border-cyan'
-                            : 'text-muted hover:text-slate-100 hover:bg-surface'
-                        }`}
-                      >
-                        <span>{item.label}</span>
-                      </button>
-                    ))}
+                    {group.items.map((item) => {
+                      const className = `w-full text-left px-4 py-2.5 text-xs transition-colors flex items-center justify-between gap-3 ${
+                        !item.href && activeTab === item.id
+                          ? 'bg-surface text-cyan font-bold border-l-2 border-cyan'
+                          : 'text-muted hover:text-slate-100 hover:bg-surface'
+                      }`
+                      const label = (
+                        <>
+                          <span>{item.label}</span>
+                          {item.href ? <ExternalLink className="w-3 h-3 shrink-0 opacity-70" aria-hidden="true" /> : null}
+                        </>
+                      )
+                      if (item.href) {
+                        return (
+                          <a
+                            key={item.id}
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={className}
+                            onClick={() => setOpenDropdown(null)}
+                          >
+                            {label}
+                          </a>
+                        )
+                      }
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => handleSelectTab(item.id)}
+                          className={className}
+                        >
+                          {label}
+                        </button>
+                      )
+                    })}
                   </div>
                 )}
               </div>
@@ -154,17 +186,35 @@ export default function Navbar({ activeTab, setActiveTab, onOpenQuote }) {
 
       {/* Mobile Bar */}
       <div className="no-print md:hidden bg-panel border-b border-hairline p-2 flex overflow-x-auto gap-2 text-xs items-center">
-        {NAV_STRUCTURE.flatMap((group) => (group.items ? group.items : [group])).map((tab) => (
-          <button
-            key={tab.id}
-            onClick={() => handleSelectTab(tab.id)}
-            className={`px-3 py-1.5 rounded whitespace-nowrap text-[11px] ${
-              activeTab === tab.id ? 'bg-cyan text-obsidian font-bold' : 'bg-surface text-muted'
-            }`}
-          >
-            {tab.mobileLabel || tab.label}
-          </button>
-        ))}
+        {NAV_STRUCTURE.flatMap((group) => (group.items ? group.items : [group])).map((tab) => {
+          const className = `px-3 py-1.5 rounded whitespace-nowrap text-[11px] ${
+            !tab.href && activeTab === tab.id ? 'bg-cyan text-obsidian font-bold' : 'bg-surface text-muted'
+          }`
+          const label = tab.mobileLabel || tab.label
+          if (tab.href) {
+            return (
+              <a
+                key={tab.id}
+                href={tab.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={className}
+              >
+                {label}
+              </a>
+            )
+          }
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => handleSelectTab(tab.id)}
+              className={className}
+            >
+              {label}
+            </button>
+          )
+        })}
       </div>
     </>
   )
