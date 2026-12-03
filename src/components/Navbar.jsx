@@ -3,9 +3,20 @@ import { Server, Shield, ChevronDown, ChevronUp } from 'lucide-react'
 
 const NAV_STRUCTURE = [
   { id: 'home', type: 'link', label: 'Home', mobileLabel: 'Home' },
-  { id: 'tiers', type: 'link', label: 'Plans & Pricing', mobileLabel: 'Plans' },
+  {
+    id: 'services',
+    label: 'Services',
+    items: [
+      { id: 'tiers', label: 'Private Systems (Server Plans)', mobileLabel: 'Private Systems' },
+      { id: 'ai-consulting', label: 'Private AI Systems', mobileLabel: 'Private AI' },
+      { id: 'network-architecture', label: 'Network Architecture', mobileLabel: 'Network Architecture' },
+      { id: 'cybersecurity', label: 'Cybersecurity', mobileLabel: 'Cybersecurity' },
+      { id: 'local-backup', label: 'Local Backup & Storage', mobileLabel: 'Backup & Storage' },
+      { id: 'scoped-support', label: 'Scoped IT Support', mobileLabel: 'IT Support' },
+      { id: 'discovery-call', label: 'Discovery Call ($150)', mobileLabel: 'Discovery Call' },
+    ],
+  },
   { id: 'faq', type: 'link', label: 'FAQ', mobileLabel: 'FAQ' },
-  { id: 'ai-consulting', type: 'link', label: 'AI Consulting', mobileLabel: 'AI' },
   { id: 'about', type: 'link', label: 'About', mobileLabel: 'About' },
   {
     id: 'learn',
