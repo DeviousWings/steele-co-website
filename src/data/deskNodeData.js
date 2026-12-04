@@ -40,8 +40,4 @@ export const SIMPLISAFE_INSTALL = {
   desc: 'Install and setup only. Client buys the SimpliSafe kit and any monitoring plan.',
 }
 
-export const DESK_NODE_CARE = [
-  { id: 'none', label: 'Self-Managed (No Plan)', monthly: 0, desc: 'Full root access. You handle OS updates and backups.' },
-  { id: 'sentinel', label: 'Sentinel Care', monthly: 49, desc: '24/7 read-only thermals and client-gated patch tunnels.' },
-  { id: 'enterprise', label: 'Enterprise Care', monthly: 149, desc: 'Priority drive swap, cluster care, and local AI tuning.' },
-]
+export { CARE_PLANS as DESK_NODE_CARE } from './carePlans'

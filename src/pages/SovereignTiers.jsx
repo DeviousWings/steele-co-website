@@ -5,12 +5,7 @@ import { STORAGE_REPRICE_NOTE } from '../data/storagePricing'
 import homeServerImg from '../images/home_server.png'
 import DeskNodeConfigurator from '../components/DeskNodeConfigurator'
 import { DESK_NODE_BASE } from '../data/deskNodeData'
-
-const MAINTENANCE_OPTIONS = [
-  { id: 'none', label: 'Self-Managed (No Plan)', monthly: 0, desc: 'Full root access. You handle OS updates & backups.' },
-  { id: 'sentinel', label: 'Sentinel Care', monthly: 49, desc: '24/7 read-only thermals & client-gated patch tunnels.' },
-  { id: 'enterprise', label: 'Enterprise Care', monthly: 149, desc: 'Priority drive swap, cluster care & local AI tuning.' },
-]
+import { CARE_PLANS } from '../data/carePlans'
 
 export default function SovereignTiers({ onRequestQuote, embedded = false }) {
   const [selectedTier, setSelectedTier] = useState('tier1')
@@ -44,7 +39,7 @@ export default function SovereignTiers({ onRequestQuote, embedded = false }) {
     return base + upgradeTotal + storageTotal
   }, [build])
 
-  const selectedPlan = MAINTENANCE_OPTIONS.find((m) => m.id === build.maintenancePlan)
+  const selectedPlan = CARE_PLANS.find((m) => m.id === build.maintenancePlan)
   const tierName = TIERS.find((t) => t.id === build.tier)?.name
 
   const Heading = embedded ? 'h2' : 'h1'
@@ -206,7 +201,7 @@ export default function SovereignTiers({ onRequestQuote, embedded = false }) {
               <div className="flex items-center justify-between">
                 <label className="text-xs font-bold text-muted uppercase flex items-center gap-1.5">
                   <Wrench className="w-3.5 h-3.5 text-cyan" />
-                  <span>Optional Zero-Trust Maintenance Plan</span>
+                  <span>Care Plan</span>
                 </label>
                 <span className="text-[10px] text-cyan font-mono font-bold uppercase">
                   // Pipe vs. Payload Protected
@@ -214,7 +209,7 @@ export default function SovereignTiers({ onRequestQuote, embedded = false }) {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
-                {MAINTENANCE_OPTIONS.map((plan) => (
+                {CARE_PLANS.map((plan) => (
                   <button
                     key={plan.id}
                     type="button"
@@ -226,15 +221,12 @@ export default function SovereignTiers({ onRequestQuote, embedded = false }) {
                     }`}
                   >
                     <div>
-                      <div className="font-bold flex justify-between items-center">
-                        <span>{plan.label}</span>
-                        <span className="text-cyan text-[10px] font-mono">
-                          {plan.monthly === 0 ? '$0/mo' : `$${plan.monthly}/mo`}
-                        </span>
+                      <div className="font-bold">{plan.name}</div>
+                      <div className="text-cyan text-[10px] font-mono mt-0.5">
+                        {plan.monthly === 0 ? '$0/mo' : `$${plan.monthly}/mo`}
                       </div>
-                      <div className="text-[10px] text-muted mt-1 leading-normal">
-                        {plan.desc}
-                      </div>
+                      {plan.tagline && <div className="text-[10px] text-gold mt-1">{plan.tagline}</div>}
+                      <div className="text-[10px] text-muted mt-1 leading-normal">{plan.scope}</div>
                     </div>
                   </button>
                 ))}
@@ -249,9 +241,10 @@ export default function SovereignTiers({ onRequestQuote, embedded = false }) {
                 <div>
                   <div className="text-xs text-cyan font-bold uppercase">ESTIMATED TOTAL HARDWARE INVESTMENT</div>
                   <div className="text-3xl font-black text-white mt-1">${price.toLocaleString()}</div>
-                  {selectedPlan && selectedPlan.monthly > 0 && (
+                  {selectedPlan && (
                     <div className="text-xs text-gold font-mono font-bold mt-1">
-                      + ${selectedPlan.monthly}/mo ({selectedPlan.label})
+                      {selectedPlan.monthly === 0 ? '$0/mo' : `+ $${selectedPlan.monthly}/mo`} ({selectedPlan.name}
+                      {selectedPlan.tagline ? ` — ${selectedPlan.tagline}` : ''})
                     </div>
                   )}
                 </div>
@@ -278,7 +271,8 @@ export default function SovereignTiers({ onRequestQuote, embedded = false }) {
                   <div className="flex justify-between border-b border-hairline/60 pb-1">
                     <span>Maintenance Service:</span>
                     <span className="font-bold text-gold">
-                      {selectedPlan?.label} ({selectedPlan?.monthly === 0 ? '$0/mo' : `$${selectedPlan?.monthly}/mo`})
+                      {selectedPlan?.name}
+                      {selectedPlan?.tagline ? ` — ${selectedPlan.tagline}` : ''} ({selectedPlan?.monthly === 0 ? '$0/mo' : `$${selectedPlan?.monthly}/mo`})
                     </span>
                   </div>
                   {UPGRADES.filter((u) => build[u.key]).map((u) => (
@@ -293,7 +287,7 @@ export default function SovereignTiers({ onRequestQuote, embedded = false }) {
               <div className="p-3 bg-surface border border-hairline rounded flex items-start gap-2.5 text-[10px] text-muted">
                 <ShieldCheck className="w-4 h-4 text-emerald shrink-0 mt-0.5" />
                 <span>
-                  <strong>Zero-Trust Guarantee:</strong> Managed Care only monitors read-only hardware thermals and disk S.M.A.R.T. logs. Remote updates require client-gated tunnel activation.
+                  <strong>{selectedPlan?.name || 'Care plan'}:</strong> {selectedPlan?.scope}
                 </span>
               </div>
 

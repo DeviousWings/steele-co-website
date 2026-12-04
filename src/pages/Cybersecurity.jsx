@@ -1,10 +1,7 @@
-import { ChevronRight } from 'lucide-react'
 import CarePlanCards from '../components/CarePlanCards'
+import BookDiscoveryButton from '../components/BookDiscoveryButton'
 
-const primaryBtn =
-  'bg-cyan text-obsidian font-bold px-6 py-3.5 rounded text-xs uppercase tracking-wider hover:bg-cyan/80 transition-all shadow-[0_0_20px_rgba(0,229,255,0.3)] flex items-center gap-2'
-
-export default function Cybersecurity({ onOpenQuote }) {
+export default function Cybersecurity({ onBookDiscovery }) {
   return (
     <div className="max-w-7xl mx-auto px-4 lg:px-8 py-8 lg:py-12 space-y-12">
       <div className="border-b border-hairline pb-6 space-y-2">
@@ -13,6 +10,7 @@ export default function Cybersecurity({ onOpenQuote }) {
         <p className="text-sm text-muted max-w-3xl">
           IT and cybersecurity for the systems on your network — harden configs, control access, and reduce what an attacker can reach.
         </p>
+        <BookDiscoveryButton onClick={() => onBookDiscovery()} />
       </div>
 
       <section className="space-y-6">
@@ -46,19 +44,19 @@ export default function Cybersecurity({ onOpenQuote }) {
           Ongoing or project-based help for the private systems, networks, and infrastructure we design and install. We stay focused on the environments we know and support.
         </p>
         <p className="text-sm text-muted">
-          Managed Care plans (Sentinel and Enterprise) cover monitoring and patching for deployed systems. Additional scoped support is available for one-off issues or expansions.
+          Ongoing server help is limited to the care plans below. Anything outside a plan is billed at $150/hr.
         </p>
       </section>
 
       <section className="space-y-6">
         <div className="space-y-2">
-          <div className="text-xs text-cyan font-bold uppercase tracking-widest">Zero-Trust Infrastructure Maintenance</div>
+          <div className="text-xs text-cyan font-bold uppercase tracking-widest">Server Care Plans</div>
           <h2 className="text-xl lg:text-2xl font-bold uppercase text-white">We maintain the furnace. You hold the keys.</h2>
           <p className="text-sm text-muted max-w-3xl">
-            Physical ownership shouldn&apos;t mean taking on a second job as a sysadmin. Get enterprise-grade uptime with 100% data privacy.
+            Physical ownership shouldn&apos;t mean taking on a second job as a sysadmin. Optional server care is limited to the plans below — nothing else is included.
           </p>
         </div>
-        <CarePlanCards onRequestQuote={onOpenQuote} />
+        <CarePlanCards onRequestPlan={onBookDiscovery} />
       </section>
 
       <section className="bg-panel border border-cyan/30 rounded-xl p-6 space-y-4">
@@ -69,10 +67,7 @@ export default function Cybersecurity({ onOpenQuote }) {
       </section>
 
       <div className="text-center">
-        <button type="button" onClick={onOpenQuote} className={primaryBtn + ' w-fit mx-auto'}>
-          <span>Get a Quote</span>
-          <ChevronRight className="w-4 h-4" />
-        </button>
+        <BookDiscoveryButton onClick={() => onBookDiscovery()} />
       </div>
     </div>
   )

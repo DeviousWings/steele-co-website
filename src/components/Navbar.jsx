@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { Server, Shield, ChevronDown, ChevronUp, ExternalLink } from 'lucide-react'
+import { Server, ChevronDown, ChevronUp, ExternalLink } from 'lucide-react'
+import BookDiscoveryButton from './BookDiscoveryButton'
 import { AI_CONSULTANT_URL } from '../data/siteLinks'
 
 const NAV_STRUCTURE = [
@@ -27,7 +28,7 @@ const NAV_STRUCTURE = [
   },
 ]
 
-export default function Navbar({ activeTab, setActiveTab, onOpenQuote }) {
+export default function Navbar({ activeTab, setActiveTab }) {
   const [openDropdown, setOpenDropdown] = useState(null)
   const navRef = useRef(null)
 
@@ -172,17 +173,19 @@ export default function Navbar({ activeTab, setActiveTab, onOpenQuote }) {
           })}
         </div>
 
-        {/* Right Action Buttons */}
-        <div className="flex items-center gap-2">
-          <button
-            onClick={onOpenQuote}
-            className="bg-cyan hover:bg-cyan/80 text-obsidian font-bold px-4 py-2.5 rounded text-xs uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(0,229,255,0.25)] flex items-center gap-2"
-          >
-            <Shield className="w-4 h-4" />
-            <span>Get a Quote</span>
-          </button>
+        {/* Desktop primary CTA. Mobile uses the full-width bar below. */}
+        <div className="hidden md:flex items-center gap-2">
+          <BookDiscoveryButton
+            onClick={() => handleSelectTab('discovery-call')}
+            className="px-3 py-2.5 text-[10px] lg:text-xs whitespace-nowrap"
+          />
         </div>
       </nav>
+
+      {/* Mobile primary CTA */}
+      <div className="no-print md:hidden bg-panel border-b border-hairline px-2 py-2">
+        <BookDiscoveryButton onClick={() => handleSelectTab('discovery-call')} className="w-full px-3 py-2.5 text-[11px]" />
+      </div>
 
       {/* Mobile Bar */}
       <div className="no-print md:hidden bg-panel border-b border-hairline p-2 flex overflow-x-auto gap-2 text-xs items-center">

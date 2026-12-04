@@ -1,6 +1,7 @@
 import SovereignTiers from './SovereignTiers'
+import BookDiscoveryButton from '../components/BookDiscoveryButton'
 
-export default function NetworkArchitecture({ onRequestQuote }) {
+export default function NetworkArchitecture({ onRequestQuote, onBookDiscovery }) {
   return (
     <div className="max-w-7xl mx-auto px-4 lg:px-8 py-8 lg:py-12 space-y-12">
       <div className="border-b border-hairline pb-6 space-y-2">
@@ -9,6 +10,7 @@ export default function NetworkArchitecture({ onRequestQuote }) {
         <p className="text-sm text-muted max-w-3xl">
           Design the structural backbone of your network — topology, VLANs, routing, switching, Wi-Fi placement, and clean physical/logical layout.
         </p>
+        <BookDiscoveryButton onClick={() => onBookDiscovery()} />
       </div>
 
       <section className="space-y-6">
@@ -40,6 +42,7 @@ export default function NetworkArchitecture({ onRequestQuote }) {
         <p className="text-sm text-muted">
           Network Architecture is the structural design — how the network is laid out and segmented. IT and Cybersecurity is locking down and defending what runs on that structure. We design the backbone first; hardening comes after (or alongside).
         </p>
+        <BookDiscoveryButton onClick={() => onBookDiscovery()} />
       </section>
     </div>
   )

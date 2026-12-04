@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import { TIERS, UPGRADES } from './data/tiersData'
-
+import { carePlanDisplayName, resolveCarePlanId } from './data/carePlans'
 
 // Modals
 import QuoteModal from './components/QuoteModal'
@@ -25,13 +25,87 @@ import NetworkArchitecture from './pages/NetworkArchitecture'
 import Cybersecurity from './pages/Cybersecurity'
 import DiscoveryCall from './pages/DiscoveryCall'
 
+const KNOWN_TABS = new Set([
+  'home',
+  'tiers',
+  'sdi-act',
+  'expose',
+  'about',
+  'faq',
+  'vision',
+  'consumer-rights',
+  'network-architecture',
+  'cybersecurity',
+  'discovery-call',
+])
+
+function readRoute() {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/'
+  const params = new URLSearchParams(window.location.search)
+  const planId = resolveCarePlanId(params.get('plan')) || ''
+  const requested = params.get('tab')
+  const tabParam = requested === 'discovery' || requested === 'discovery-call' ? 'discovery-call' : requested
+
+  if (path === '/discovery' || path === '/discovery-call') {
+    return { tab: 'discovery-call', planId }
+  }
+  if (tabParam && KNOWN_TABS.has(tabParam)) {
+    return { tab: tabParam, planId: tabParam === 'discovery-call' ? planId : '' }
+  }
+  if (planId) return { tab: 'discovery-call', planId }
+  return { tab: 'home', planId: '' }
+}
+
+function discoveryUrl(planId) {
+  return planId ? `/discovery?plan=${encodeURIComponent(planId)}` : '/discovery'
+}
+
+function tabUrl(tab) {
+  return tab === 'home' ? '/' : `/?tab=${encodeURIComponent(tab)}`
+}
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState('home')
+  const initialRoute = readRoute()
+  const [activeTab, setActiveTab] = useState(initialRoute.tab)
+  const [discoveryPlanId, setDiscoveryPlanId] = useState(initialRoute.planId)
 
   // Jump to top whenever the visitor switches pages (SPA has no real routes).
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
   }, [activeTab])
+
+  useEffect(() => {
+    const onPop = () => {
+      const next = readRoute()
+      setActiveTab(next.tab)
+      setDiscoveryPlanId(next.planId)
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
+  const goToTab = (tab) => {
+    if (!KNOWN_TABS.has(tab)) return
+    if (tab === 'discovery-call') {
+      openDiscovery('')
+      return
+    }
+    setActiveTab(tab)
+    window.history.pushState({ tab }, '', tabUrl(tab))
+  }
+
+  const openDiscovery = (planValue) => {
+    const planId = resolveCarePlanId(planValue) || ''
+    setDiscoveryPlanId(planId)
+    setActiveTab('discovery-call')
+    window.history.pushState({ tab: 'discovery-call', plan: planId }, '', discoveryUrl(planId))
+  }
+
+  const handleDiscoveryPlanChange = (planValue) => {
+    const planId = resolveCarePlanId(planValue) || ''
+    setDiscoveryPlanId(planId)
+    window.history.replaceState({ tab: 'discovery-call', plan: planId }, '', discoveryUrl(planId))
+  }
 
   // Modal & Drawer State
   const [quoteOpen, setQuoteOpen] = useState(false)
@@ -48,6 +122,12 @@ export default function App() {
   const handleOpenQuoteWithConfig = (buildData, calculatedPrice) => {
     const isDeskNode = buildData.tier === 'Desk Node'
 
+    const maintenanceName = buildData.planOnly
+      ? undefined
+      : carePlanDisplayName(buildData.maintenance) ||
+        carePlanDisplayName(buildData.maintenancePlan) ||
+        carePlanDisplayName('none')
+
     if (buildData.planOnly) {
       // Plan card "Get a Quote": only send the plan + starting price, no add-ons.
       setCurrentConfig({ tier: buildData.tier, estimatedPrice: calculatedPrice, planOnly: true })
@@ -55,7 +135,7 @@ export default function App() {
       setCurrentConfig({
         tier: 'Desk Node',
         storage: buildData.storage || 'None',
-        maintenance: buildData.maintenance || 'Self-Managed (No Plan)',
+        maintenance: maintenanceName,
         estimatedPrice: calculatedPrice,
         router: buildData.router ? 'Yes' : 'No',
         smartHome: buildData.smartHome ? 'Yes' : 'No',
@@ -67,7 +147,7 @@ export default function App() {
       setCurrentConfig({
         tier: TIERS.find((t) => t.id === buildData.tier)?.name || buildData.tier,
         storage: buildData.storageCapacity,
-        maintenance: buildData.maintenancePlan,
+        maintenance: maintenanceName,
         estimatedPrice: calculatedPrice,
         upgrades: upgrades.length ? upgrades.join(', ') : 'None',
       })
@@ -83,20 +163,19 @@ export default function App() {
       {/* Top Navigation */}
       <Navbar
         activeTab={activeTab}
-        setActiveTab={setActiveTab}
-        onOpenQuote={openQuote}
+        setActiveTab={goToTab}
         onOpenDraft={() => setDraftOpen(true)}
         onOpenContract={() => setContractOpen(true)}
       />
 
       {/* Main Page Views */}
       <main className="flex-1">
-        {activeTab === 'home' && <Home setActiveTab={setActiveTab} />}
+        {activeTab === 'home' && <Home setActiveTab={goToTab} />}
         {activeTab === 'tiers' && <SovereignTiers onRequestQuote={handleOpenQuoteWithConfig} />}
         {activeTab === 'sdi-act' && <SdiActVault onOpenDraft={() => setDraftOpen(true)} />}
         {activeTab === 'expose' && <TechExpose />}
-        {activeTab === 'about' && <About setActiveTab={setActiveTab} onOpenQuote={openQuote} onOpenDraft={() => setDraftOpen(true)} />}
-        {activeTab === 'faq' && <Faq setActiveTab={setActiveTab} onOpenQuote={openQuote} />}
+        {activeTab === 'about' && <About setActiveTab={goToTab} onOpenQuote={openQuote} onOpenDraft={() => setDraftOpen(true)} />}
+        {activeTab === 'faq' && <Faq setActiveTab={goToTab} onOpenQuote={openQuote} />}
         {activeTab === 'vision' && <FutureVision onOpenQuote={openQuote} />}
         {activeTab === 'consumer-rights' && (
           <ConsumerRights
@@ -104,9 +183,13 @@ export default function App() {
             onOpenQuote={openQuote}
           />
         )}
-        {activeTab === 'network-architecture' && <NetworkArchitecture onRequestQuote={handleOpenQuoteWithConfig} />}
-        {activeTab === 'cybersecurity' && <Cybersecurity onOpenQuote={openQuote} />}
-        {activeTab === 'discovery-call' && <DiscoveryCall onOpenQuote={openQuote} />}
+        {activeTab === 'network-architecture' && (
+          <NetworkArchitecture onRequestQuote={handleOpenQuoteWithConfig} onBookDiscovery={openDiscovery} />
+        )}
+        {activeTab === 'cybersecurity' && <Cybersecurity onBookDiscovery={openDiscovery} />}
+        {activeTab === 'discovery-call' && (
+          <DiscoveryCall planId={discoveryPlanId} onPlanIdChange={handleDiscoveryPlanChange} />
+        )}
       </main>
 
       {/* Footer */}
@@ -114,7 +197,7 @@ export default function App() {
         onOpenDraft={() => setDraftOpen(true)}
         onOpenContract={() => setContractOpen(true)}
         onOpenQuote={openQuote}
-        setActiveTab={setActiveTab}
+        setActiveTab={goToTab}
       />
 
       
