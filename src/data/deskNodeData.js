@@ -1,6 +1,9 @@
+import { STORAGE_OPTIONS } from './storagePricing'
+
 // Desk Node — Tier 1. Option prices are averages (hours × $150).
 // Base is the published floor ($1,850): parts + labor packaged as one starting price.
-// Options below add on top of the base.
+// Options below add on top of the base. Mirrored storage prices come from storagePricing.js.
+export { STORAGE_OPTIONS as DESK_NODE_STORAGE }
 
 export const LABOR_RATE = 150
 
@@ -27,12 +30,6 @@ export const DESK_NODE_OPTIONS = [
     price: 450,
     desc: 'Home Assistant install and a typical device set. Scope moves with device count.',
   },
-]
-
-export const DESK_NODE_STORAGE = [
-  { size: '4TB', drivePairCost: 200, label: '4TB Mirrored' },
-  { size: '8TB', drivePairCost: 330, label: '8TB Mirrored' },
-  { size: '16TB', drivePairCost: 510, label: '16TB Mirrored' },
 ]
 
 export const SIMPLISAFE_INSTALL = {

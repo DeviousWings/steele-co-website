@@ -21,11 +21,8 @@ import About from './pages/About'
 import Faq from './pages/Faq'
 import FutureVision from './pages/FutureVision'
 import ConsumerRights from './pages/ConsumerRights'
-import AiConsulting from './pages/AiConsulting'
 import NetworkArchitecture from './pages/NetworkArchitecture'
 import Cybersecurity from './pages/Cybersecurity'
-import LocalBackup from './pages/LocalBackup'
-import ScopedSupport from './pages/ScopedSupport'
 import DiscoveryCall from './pages/DiscoveryCall'
 
 export default function App() {
@@ -107,11 +104,8 @@ export default function App() {
             onOpenQuote={openQuote}
           />
         )}
-        {activeTab === 'ai-consulting' && <AiConsulting />}
         {activeTab === 'network-architecture' && <NetworkArchitecture onRequestQuote={handleOpenQuoteWithConfig} />}
         {activeTab === 'cybersecurity' && <Cybersecurity onOpenQuote={openQuote} />}
-        {activeTab === 'local-backup' && <LocalBackup setActiveTab={setActiveTab} />}
-        {activeTab === 'scoped-support' && <ScopedSupport setActiveTab={setActiveTab} />}
         {activeTab === 'discovery-call' && <DiscoveryCall onOpenQuote={openQuote} />}
       </main>
 

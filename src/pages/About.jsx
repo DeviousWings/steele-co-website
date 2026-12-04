@@ -134,7 +134,7 @@ export default function About({ setActiveTab, onOpenQuote, onOpenDraft }) {
       Independent Infrastructure Advocacy
     </div>
     <p className="text-xs text-muted max-w-xl">
-      STEELE TECH. operates entirely free of cloud vendor lock-in, tracking cookies, and corporate backing. Every video build log, hardware teardown, and open-source protocol draft is funded independently.
+      STEELE TECH. operates independently, without cloud vendor lock-in or corporate backing. We use privacy-friendly, cookie-free site analytics (Vercel) to see aggregate traffic. Steele Tech doesn't sell customer data. Hardware teardowns and open-source protocol drafts are funded independently.
     </p>
   </div>
   <div className="flex items-center gap-3 whitespace-nowrap">
@@ -145,14 +145,6 @@ export default function About({ setActiveTab, onOpenQuote, onOpenDraft }) {
       className="bg-gold hover:bg-gold/80 text-obsidian font-bold px-4 py-2.5 rounded text-xs uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(255,215,0,0.2)]"
     >
       ☕ Support the Mission
-    </a>
-    <a
-      href="https://youtube.com/@yourchannel"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="border border-cyan/40 text-cyan hover:bg-cyan/10 font-bold px-4 py-2.5 rounded text-xs uppercase tracking-wider transition-all"
-    >
-      YouTube Demos ↗
     </a>
   </div>
 </div>
