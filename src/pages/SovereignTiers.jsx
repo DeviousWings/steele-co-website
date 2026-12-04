@@ -301,6 +301,7 @@ export default function SovereignTiers({ onRequestQuote, embedded = false }) {
               </button>
 
               <button
+                type="button"
                 onClick={() => onRequestQuote(build, price)}
                 className="w-full py-3.5 bg-cyan hover:bg-cyan/80 text-obsidian font-black text-xs uppercase tracking-wider rounded transition-all shadow-[0_0_15px_rgba(0,229,255,0.3)] flex justify-center items-center gap-2 cursor-pointer">
                 <Send className="w-4 h-4" />
