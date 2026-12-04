@@ -20,6 +20,8 @@ export default function QuoteModal({ onClose, selectedConfig }) {
   const [submitError, setSubmitError] = useState('')
 
   const isDeskNode = selectedConfig?.tier === 'Desk Node'
+  const isPlanOnly = Boolean(selectedConfig?.planOnly)
+  const startingPriceUnset = 'Not selected (starting-price quote)'
   const maintenanceName = selectedConfig?.maintenance
     ? carePlanDisplayName(selectedConfig.maintenance) || selectedConfig.maintenance
     : 'N/A'
@@ -119,9 +121,10 @@ export default function QuoteModal({ onClose, selectedConfig }) {
 
                 {/* Hidden Inputs — copied into FormData on submit */}
                 <input type="hidden" name="Form_Type" value="quote" />
+                <input type="hidden" name="Quote_Kind" value={isPlanOnly ? 'starting_price' : 'configured'} />
                 <input type="hidden" name="Selected_Tier" value={selectedConfig.tier || 'N/A'} />
-                <input type="hidden" name="Storage_Capacity" value={selectedConfig.storage || 'N/A'} />
-                <input type="hidden" name="Maintenance_Plan" value={maintenanceName} />
+                <input type="hidden" name="Storage_Capacity" value={isPlanOnly ? startingPriceUnset : (selectedConfig.storage || 'N/A')} />
+                <input type="hidden" name="Maintenance_Plan" value={isPlanOnly ? startingPriceUnset : maintenanceName} />
                 <input type="hidden" name="Estimated_Price" value={`$${selectedConfig.estimatedPrice?.toLocaleString()}` || 'N/A'} />
                 {selectedConfig.planOnly ? null : isDeskNode ? (
                   <>
