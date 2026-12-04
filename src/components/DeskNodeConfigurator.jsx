@@ -7,6 +7,7 @@ import {
   DESK_NODE_CARE,
   SIMPLISAFE_INSTALL,
 } from '../data/deskNodeData'
+import { STORAGE_REPRICE_NOTE } from '../data/storagePricing'
 
 export default function DeskNodeConfigurator({ onRequestQuote }) {
   const [selected, setSelected] = useState({ router: false, smartHome: false })
@@ -24,7 +25,7 @@ export default function DeskNodeConfigurator({ onRequestQuote }) {
     DESK_NODE_OPTIONS.forEach((opt) => {
       if (selected[opt.key]) total += opt.price
     })
-    if (storageItem) total += storageItem.drivePairCost
+    if (storageItem) total += storageItem.price
     if (simpliSafe) total += SIMPLISAFE_INSTALL.price
     return { total }
   }, [selected, storageItem, simpliSafe])
@@ -107,11 +108,12 @@ export default function DeskNodeConfigurator({ onRequestQuote }) {
                 }`}
               >
                 <div>{s.size}</div>
-                <div className="text-[9px] mt-0.5">±${s.drivePairCost.toLocaleString()}</div>
+                <div className="text-[9px] mt-0.5">±${s.price.toLocaleString()}</div>
               </button>
             ))}
           </div>
           <p className="text-[10px] text-muted">Drive-pair average only. NAS enclosure is finalized on the booking.</p>
+          <p className="text-[10px] text-muted">{STORAGE_REPRICE_NOTE}</p>
         </div>
 
         <div className="space-y-3 border-t border-hairline pt-4">
@@ -205,7 +207,7 @@ export default function DeskNodeConfigurator({ onRequestQuote }) {
               {storageItem && (
                 <div className="flex justify-between text-emerald">
                   <span>• Drive pair</span>
-                  <span>±${storageItem.drivePairCost.toLocaleString()}</span>
+                  <span>±${storageItem.price.toLocaleString()}</span>
                 </div>
               )}
             </div>

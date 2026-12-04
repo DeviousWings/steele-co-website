@@ -31,8 +31,7 @@ As your constituent, I request an in-district briefing meeting with your senior 
 Respectfully submitted,
 
 ${form.name}
-${form.tradeRole}
-Contact: constituent-sovereign@steele-infrastructure.org`
+${form.tradeRole}`
   }, [form])
 
   const handleCopy = () => {

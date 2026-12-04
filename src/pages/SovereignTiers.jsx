@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Check, Send, SlidersHorizontal, ShieldCheck, Wrench, ExternalLink } from 'lucide-react'
 import { TIERS, UPGRADES, STORAGE_OPTIONS } from '../data/tiersData'
+import { STORAGE_REPRICE_NOTE } from '../data/storagePricing'
 import homeServerImg from '../images/home_server.png'
 import DeskNodeConfigurator from '../components/DeskNodeConfigurator'
 import { DESK_NODE_BASE } from '../data/deskNodeData'
@@ -193,10 +194,11 @@ export default function SovereignTiers({ onRequestQuote, embedded = false }) {
                     }`}
                   >
                     <div>{s.size}</div>
-                    <div className="text-[9px] mt-0.5">{s.label}</div>
+                    <div className="text-[9px] mt-0.5">+${s.price.toLocaleString()}</div>
                   </button>
                 ))}
               </div>
+              <p className="text-[10px] text-muted">{STORAGE_REPRICE_NOTE}</p>
             </div>
 
             {/* Maintenance Plan Sub-Tiers */}
@@ -268,6 +270,10 @@ export default function SovereignTiers({ onRequestQuote, embedded = false }) {
                   <div className="flex justify-between border-b border-hairline/60 pb-1">
                     <span>Storage Vault:</span>
                     <span className="font-bold">{build.storageCapacity} Local ZFS Raid-Z2</span>
+                  </div>
+                  <div className="flex justify-between text-emerald">
+                    <span>• {STORAGE_OPTIONS.find((s) => s.size === build.storageCapacity)?.label}</span>
+                    <span>+${(STORAGE_OPTIONS.find((s) => s.size === build.storageCapacity)?.price ?? 0).toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between border-b border-hairline/60 pb-1">
                     <span>Maintenance Service:</span>

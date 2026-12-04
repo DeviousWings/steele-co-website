@@ -37,6 +37,19 @@ export default function Cybersecurity({ onOpenQuote }) {
         </div>
       </section>
 
+      <section className="space-y-4 max-w-3xl">
+        <h2 className="text-xl font-bold uppercase text-white">Scoped IT Support</h2>
+        <p className="text-sm text-muted">
+          Targeted support for Steele-deployed systems and approved environments — not generic “fix anything.”
+        </p>
+        <p className="text-sm text-muted">
+          Ongoing or project-based help for the private systems, networks, and infrastructure we design and install. We stay focused on the environments we know and support.
+        </p>
+        <p className="text-sm text-muted">
+          Managed Care plans (Sentinel and Enterprise) cover monitoring and patching for deployed systems. Additional scoped support is available for one-off issues or expansions.
+        </p>
+      </section>
+
       <section className="space-y-6">
         <div className="space-y-2">
           <div className="text-xs text-cyan font-bold uppercase tracking-widest">Zero-Trust Infrastructure Maintenance</div>

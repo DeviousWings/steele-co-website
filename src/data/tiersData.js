@@ -1,3 +1,5 @@
+export { STORAGE_OPTIONS } from './storagePricing'
+
 export const TIERS = [
   {
     id: 'tier1',
@@ -61,8 +63,3 @@ export const UPGRADES = [
   },
 ]
 
-export const STORAGE_OPTIONS = [
-  { size: '4TB', price: 200, label: '4TB Mirrored Pair' },
-  { size: '8TB', price: 340, label: '8TB Mirrored Pair' },
-  { size: '16TB', price: 500, label: '16TB Mirrored Pair' },
-]

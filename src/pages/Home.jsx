@@ -2,6 +2,7 @@ import { CheckCircle, ChevronRight, HardDrive, Home as HomeIcon, Lock, Server, S
 import TerminalMonitor from '../components/TerminalMonitor'
 import CloudRoiCalculator from '../components/CloudRoiCalculator'
 import { AI_CONSULTANT_URL } from '../data/siteLinks'
+import { STORAGE_REPRICE_NOTE } from '../data/storagePricing'
 
 const primaryBtn =
   'bg-cyan text-obsidian font-bold px-6 py-3.5 rounded text-xs uppercase tracking-wider hover:bg-cyan/80 transition-all shadow-[0_0_20px_rgba(0,229,255,0.3)] flex items-center gap-2'
@@ -72,7 +73,7 @@ export default function Home({ setActiveTab }) {
       <section className="space-y-6">
         <SectionHead kicker="// WHAT YOU GET" title="Real hardware, designed and installed" />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Benefit icon={HardDrive} title="Private backup" desc="Mirrored drive storage (4TB–16TB) on your network, so one drive failing doesn't lose your files." />
+          <Benefit icon={HardDrive} title="Private backup" desc={`Mirrored drive storage (4TB–16TB) on your network, so one drive failing doesn't lose your files. ${STORAGE_REPRICE_NOTE}`} />
           <Benefit icon={ShieldCheck} title="Ad & tracker blocking" desc="Every Desk Node includes a Raspberry Pi 5 running AdGuard Home that blocks ads network-wide." />
           <Benefit icon={HomeIcon} title="Local control" desc="Optional Home Assistant hub that runs devices locally with zero cloud telemetry." />
           <Benefit icon={Server} title="Room to grow" desc="Step up to SOHO Vault (multi-VLAN office infrastructure) or Home Core (local AI / LLMs)." />

@@ -53,7 +53,7 @@ export default function Faq({ setActiveTab, onOpenQuote }) {
       </div>
 
       {/* Security Architecture Callout */}
-      <div className="bg-panel border border-cyan/30 p-6 rounded space-y-4">
+      <div id="pipe-vs-payload" className="bg-panel border border-cyan/30 p-6 rounded space-y-4 scroll-mt-32">
         <div className="flex items-center gap-2 text-cyan font-mono text-xs font-bold uppercase">
           <ShieldCheck className="w-4 h-4" />
           <span>The Pipe vs. Payload Guarantee</span>
@@ -102,13 +102,14 @@ export default function Faq({ setActiveTab, onOpenQuote }) {
       {/* Footer Banner */}
       <div className="pt-8 border-t border-hairline flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono text-muted">
         <div>Have a technical question not answered here?</div>
-        <a 
-          href="mailto:contact@steele-tech.com" 
+        <button
+          type="button"
+          onClick={onOpenQuote}
           className="text-cyan hover:underline flex items-center gap-1 font-bold"
         >
           <Terminal className="w-3.5 h-3.5" />
-          <span>Contact Technical Operations ↗</span>
-        </a>
+          <span>Contact Technical Operations</span>
+        </button>
       </div>
 
     </div>

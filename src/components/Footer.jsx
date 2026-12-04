@@ -3,11 +3,17 @@ import { Server, Shield, Terminal, Cpu, FileText } from 'lucide-react'
 import { AI_CONSULTANT_URL } from '../data/siteLinks'
 
 export default function Footer({ onOpenDraft, onOpenContract, onOpenQuote, setActiveTab }) {
-  const handleNav = (tabId) => {
-    if (setActiveTab) {
-      setActiveTab(tabId)
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+  const handleNav = (tabId, sectionId) => {
+    if (!setActiveTab) return
+    setActiveTab(tabId)
+    if (sectionId) {
+      // App scrolls to the top after a page change. Scroll to the section after that.
+      window.setTimeout(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }, 50)
+      return
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
@@ -32,8 +38,9 @@ export default function Footer({ onOpenDraft, onOpenContract, onOpenQuote, setAc
             </div>
             
             <div className="p-4 bg-slate-900 border border-slate-800 rounded-lg leading-relaxed text-slate-300">
-              Private cloud hardware, installed in your home and owned by you. No subscriptions required, no
-              third-party trackers. Steele Tech. is a division of Steele Co.
+              Private cloud hardware, installed in your home and owned by you. No subscriptions required.
+              We use privacy-friendly, cookie-free site analytics (Vercel) to see aggregate traffic. Steele Tech doesn't sell customer data.
+              Steele Tech. is a division of Steele Co.
             </div>
           </div>
 
@@ -122,7 +129,7 @@ export default function Footer({ onOpenDraft, onOpenContract, onOpenQuote, setAc
                 </button>
               </li>
               <li>
-                <button onClick={() => handleNav('expose')} className="hover:text-white transition-colors text-left">
+                <button onClick={() => handleNav('faq', 'pipe-vs-payload')} className="hover:text-white transition-colors text-left">
                   The Pipe vs. Payload Guarantee <span className="text-[10px] text-slate-400 font-mono">(FAQ)</span>
                 </button>
               </li>
@@ -188,7 +195,7 @@ export default function Footer({ onOpenDraft, onOpenContract, onOpenQuote, setAc
         {/* Bottom Copyright Bar with High-Visibility LED */}
         <div className="pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center text-slate-400 font-mono text-[10px] gap-4">
           <div>
-            © {new Date().getFullYear()} STEELE CO. ALL RIGHTS RESERVED. ZERO THIRD-PARTY TRACKERS.
+            © {new Date().getFullYear()} STEELE CO. ALL RIGHTS RESERVED. STEELE TECH DOESN'T SELL CUSTOMER DATA.
           </div>
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2">

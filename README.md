@@ -1,109 +1,44 @@
-# steele-co-website
+# Steele Tech
 
-# 🛡️ Steele Co. // Sovereign Data Infrastructure Engine
+Vite + React site for Steele Tech, an on-premises IT and cybersecurity practice. It presents fixed server plans, build configurators, care plans, and public advocacy pages. Vercel deploys the `main` branch.
 
-> *"If your data lives on their cloud, you don't really own your life."*
+Live site: [https://steele-tech.vercel.app](https://steele-tech.vercel.app)
 
----
+## Run locally
 
-### 🌐 Live Production & Preview
+```bash
+npm ci
+npm run dev
+```
 
-<a href="https://steele-tech.vercel.app" target="_blank" rel="noopener noreferrer">
-  <img src="https://img.shields.io/badge/Vercel-Live_Preview-00e5ff?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Preview" />
-</a>
+`npm run build` writes a static production bundle to `dist/`. `npm run preview` serves that bundle.
 
-Click the link below to view the active deployment in a new tab:
-* <a href="https://steele-tech.vercel.app" target="_blank" rel="noopener noreferrer">https://steele-tech.vercel.app ↗</a>
+## Stack
 
+- React 19 and Vite
+- Tailwind CSS
+- Quote form via Formspree (`@formspree/react`)
+- Vercel Web Analytics and Speed Insights
+- JetBrains Mono, self-hosted with `@fontsource/jetbrains-mono` (weights 400, 500, 700, and 800)
 
-**Steele Co.** is an advocacy-driven physical trade enterprise specializing in on-premise secure infrastructure, liquid-cooled SOHO server cabinets, whisper-quiet residential racks, and local network defense.
+## Plans
 
-Commercial trade services exist to provide immediate physical containment against corporate data harvesting while directly funding public legislative reform via **The Sovereign Digital Identity and Resource Nationalization Act (SDI Act of 2026)**.
+Published server floors:
 
-## 📐 Financial & Cryptographic Models
+| Plan | Starting price |
+| --- | --- |
+| Desk Node | $1,850 |
+| SOHO Vault | $5,500 |
+| Home Core | $14,500 |
 
-The architecture and financial transition models embedded in this web engine rely on precise mathematical formulations:
+Mirrored storage add-ons, shared by both configurators: 4TB $200, 8TB $340, 16TB $500. Re-priced at quote; valid for 14 days.
 
-### 1. Cloud Bleed Savings Formula
+## Privacy
 
-The multi-year net capital savings $S_{\text{net}}$ over a projection horizon of $N$ years is calculated as:
+We use privacy-friendly, cookie-free site analytics (Vercel) to see aggregate traffic. Steele Tech doesn't sell customer data.
 
-$$
-S_{\text{net}} = \left( 12 \times N \times \sum C_{\text{monthly}} \right) - I_{\text{steele}}
-$$
+Fonts are self-hosted. The site does not load `fonts.googleapis.com` or `fonts.gstatic.com`.
 
-Where:
+## License
 
-* $C_{\text{monthly}} = C_{\text{storage}} + C_{\text{SaaS/AI}} + C_{\text{cameras}} + C_{\text{egress}}$ represents the total monthly cloud subscription bleed.
-* $I_{\text{steele}}$ represents the one-time fixed capital investment for the Steele Co. hardware deployment (e.g., from $\$5,500$ for Tier 2 SOHO Vault).
-
-### 2. Investment Break-Even Timeline
-
-The break-even point in months $M_{\text{breakeven}}$ is determined by:
-
-$$
-M_{\text{breakeven}} = \left\lceil \frac{I_{\text{steele}}}{\sum C_{\text{monthly}}} \right\rceil
-$$
-
-### 3. Blind Homomorphic Containment
-
-Local homomorphic compute sandboxes execute private inferences without network egress following:
-
-$$
-f(E(\text{Data})) = E(f(\text{Data}))
-$$
-
-## ⚡ Quick Deployment (GitHub Pages)
-
-This web engine is engineered as an isolated, high-speed static web application with **zero external tracking scripts, zero advertising pixels, and zero third-party telemetry.**
-
-### Direct Browser Deployment (Single-File)
-
-1. Copy the contents of `index.html`.
-2. Commit `index.html` to the root directory of your GitHub repository.
-3. In GitHub, go to **Settings > Pages**.
-4. Set **Source** to `Deploy from a branch`, choose `main` branch and `/ (root)`.
-5. Click **Save**. Your site will be live at `https://<your-username>.github.io/<repo-name>/`.
-
-## 🛠️ System Architecture & File Structure
-
-
-
-steele-co-website/
-├── index.html              # Complete Single-File React Engine + Tailwind + Lucide Icons
-├── domain_strategy.md      # Dual-Domain Commercial vs. Legislative Strategy
-├── robots.txt              # Zero-Tracking Privacy-First Search Indexing Protocol
-└── README.md               # Repository Specification & Trade Documentation
-
-
-## 🏗️ Web Engine Features
-
-* **Anti-Cloud Landing Matrix**: High-contrast split-screen comparison between on-premise containment and corporate cloud subscription bleed.
-* **Interactive Bill of Materials (BOM) Configurator**: Real-time price estimator for Tier 1 (Desk Node), Tier 2 (SOHO Vault), and Tier 3 (Home Core) platforms with live component toggles (UPS, GPUs, liquid loops, acoustic paneling).
-* **The SDI Act Reading Room**: Full statutory text reader for Titles I, II, and III of the 2026 bill draft.
-* **Constituent Outreach Generator**: Automated letter drafting tool formatting formal legislative briefs for Congressional Representatives.
-* **Network Packet Capture Simulator**: Live interactive tool demonstrating raw packet telemetry under unsecure cloud vs. Steele Co. armored firewall conditions.
-* **Cloud Bleed ROI Calculator**: Financial comparison tool calculating multi-year cloud savings vs. a one-time fixed rack investment.
-
-## 📦 Sovereign Infrastructure Tiers
-
-| Platform Tier | Chassis Form | Baseline Storage | Target Environment | Base Rate |
-| --- | --- | --- | --- | --- |
-| **Tier 1: Sovereign Desk Node** | 4U Desktop Acoustic | Up to 32TB ZFS | Private Journaling, Local Smart Home | from $\$1,850$ |
-| **Tier 2: Enterprise SOHO Vault** | 12U/24U Liquid-Cooled | Up to 64TB ZFS | Law Offices, CPAs, Remote Executives | from $\$5,500$ |
-| **Tier 3: Omniscient Home Core** | High-Density Rack Array | Up to 128TB ZFS | Estates, Offline AI Vision, 10Gbps LAN | from $\$14,500$ |
-
-## 📄 Trade Philosophy & Guarantees
-
-* **Fixed Published Price Sheets**: Zero hidden diagnostic retainers or predatory hourly billing loops.
-* **"No Data, No Fee" Guarantee**: If we deploy a localized backup or failover array and the system fails to restore during integration testing, execution labor costs are $\$0$.
-* **Root Hardware Ownership**: Clients receive $100\%$ administrative root credentials for all firewalls, NAS vaults, and AI containers. Zero master backdoors.
-
-## 🤖 Radical Transparency Note
-
-> **🤖 Full Disclosure:** This site was built using a mix of AI assistance and my expert web dev skills. Look, I’m just a guy on a budget with very little free time, and every hour saved wrestling with React code at 2 AM is an extra hour I get to spend playing with my kids and hanging out with my family. Hardware is my trade—AI was just my shortcut home for dinner!
-
-## 📜 License
-
-Distributed under the **Open Sovereign Infrastructure License**. See `LICENSE` for details.
-.
+MIT. See `LICENSE`.

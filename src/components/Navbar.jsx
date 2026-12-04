@@ -64,7 +64,7 @@ export default function Navbar({ activeTab, setActiveTab, onOpenQuote }) {
             Local cybersecurity & IT — private systems on your network
           </span>
           <span className="text-hairline">|</span>
-          <span className="text-gold font-bold">Zero third-party trackers</span>
+          <span className="text-gold font-bold">We use privacy-friendly, cookie-free site analytics (Vercel) to see aggregate traffic. Steele Tech doesn't sell customer data.</span>
         </div>
         <button onClick={() => handleSelectTab('tiers')} className="text-cyan font-semibold hover:underline">
           See plans from $1,850 →
