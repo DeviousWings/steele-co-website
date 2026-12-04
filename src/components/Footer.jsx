@@ -1,5 +1,6 @@
 import React from 'react'
 import { Server, Shield, Terminal, Cpu, FileText } from 'lucide-react'
+import BookDiscoveryButton from './BookDiscoveryButton'
 import { AI_CONSULTANT_URL } from '../data/siteLinks'
 
 export default function Footer({ onOpenDraft, onOpenContract, onOpenQuote, setActiveTab }) {
@@ -33,7 +34,7 @@ export default function Footer({ onOpenDraft, onOpenContract, onOpenQuote, setAc
                  STEELE TECH.
                   <span className="text-cyan-400 text-xs px-1.5 py-0.5 border border-cyan-500/30 rounded bg-cyan-950/40">HARDWARE</span>
                 </div>
-                <div className="text-[10px] text-slate-400 tracking-widest uppercase">Sovereign Data Infrastructure</div>
+                <div className="text-[10px] text-slate-400 tracking-wide">Local cybersecurity & IT partner · Sovereign data infrastructure.</div>
               </div>
             </div>
             
@@ -79,6 +80,12 @@ export default function Footer({ onOpenDraft, onOpenContract, onOpenQuote, setAc
             </div>
             <ul className="space-y-2.5">
               <li>
+                <BookDiscoveryButton
+                  onClick={() => handleNav('discovery-call')}
+                  className="px-4 py-2.5 text-[11px]"
+                />
+              </li>
+              <li>
                 <button onClick={() => handleNav('tiers')} className="hover:text-white transition-colors text-left">
                   Plans & Pricing <span className="text-[10px] text-cyan-400 font-mono">(Desk Node, SOHO Vault, Home Core)</span>
                 </button>
@@ -99,8 +106,8 @@ export default function Footer({ onOpenDraft, onOpenContract, onOpenQuote, setAc
                 </a>
               </li>
               <li>
-                <button onClick={() => handleNav('tiers')} className="hover:text-white transition-colors text-left">
-                  Managed Care Plans <span className="text-[10px] text-emerald-400 font-mono">($0, $49, $149)</span>
+                <button onClick={() => handleNav('cybersecurity')} className="hover:text-white transition-colors text-left">
+                  Server Care Plans <span className="text-[10px] text-emerald-400 font-mono">(Self-Managed $0, Sentinel $49/mo, Enterprise $149/mo)</span>
                 </button>
               </li>
               <li>

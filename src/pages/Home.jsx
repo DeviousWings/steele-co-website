@@ -1,6 +1,7 @@
 import { CheckCircle, ChevronRight, HardDrive, Home as HomeIcon, Lock, Server, ShieldCheck, Wrench } from 'lucide-react'
 import TerminalMonitor from '../components/TerminalMonitor'
 import CloudRoiCalculator from '../components/CloudRoiCalculator'
+import BookDiscoveryButton from '../components/BookDiscoveryButton'
 import { AI_CONSULTANT_URL } from '../data/siteLinks'
 import { STORAGE_REPRICE_NOTE } from '../data/storagePricing'
 
@@ -22,13 +23,12 @@ export default function Home({ setActiveTab }) {
             <span>LOCAL CYBERSECURITY & IT // NETWORK + PRIVATE SYSTEMS</span>
           </div>
 
-          <h1 className="text-3xl lg:text-5xl font-black tracking-tight leading-tight uppercase text-white">
+          <h1 className="text-3xl lg:text-5xl font-black tracking-tight leading-tight text-white">
             Your local cybersecurity & IT partner.
-            <br className="hidden sm:inline" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan via-white to-cyan">
-              Private systems, on your network.
-            </span>
           </h1>
+          <p className="text-lg lg:text-xl text-slate-200 leading-relaxed">
+            We design, build, and maintain sovereign data infrastructure, on your property.
+          </p>
 
           <p className="text-muted text-base leading-relaxed">
             Steele TECH. is the local cybersecurity and IT resource that also designs and installs on-prem
@@ -38,7 +38,8 @@ export default function Home({ setActiveTab }) {
           </p>
 
           <div className="flex flex-wrap gap-4 pt-2">
-            <button onClick={() => setActiveTab('tiers')} className={primaryBtn}>
+            <BookDiscoveryButton onClick={() => setActiveTab('discovery-call')} />
+            <button onClick={() => setActiveTab('tiers')} className={secondaryBtn}>
               <span>See Plans & Pricing</span>
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -163,7 +164,8 @@ export default function Home({ setActiveTab }) {
           Start with a Desk Node or larger system. Fixed quote, built and installed by your local cybersecurity & IT partner.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
-          <button onClick={() => setActiveTab('tiers')} className={primaryBtn}>
+          <BookDiscoveryButton onClick={() => setActiveTab('discovery-call')} />
+          <button onClick={() => setActiveTab('tiers')} className={secondaryBtn}>
             <span>See Plans & Pricing</span>
             <ChevronRight className="w-4 h-4" />
           </button>

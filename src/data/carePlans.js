@@ -1,58 +1,89 @@
-// Managed-care subscription model from the existing care pricing grid.
-// Prices and feature lists match that source. Do not add tiers here.
+// Single source of truth for server care plans.
+// Names, prices, and scope must match everywhere they appear.
+// Do not add tiers or promises beyond this list.
 
 export const CARE_PLANS = [
   {
-    id: 'self',
+    id: 'none',
+    aliases: ['self', 'self-managed', 'selfmanaged'],
     option: 'Option 01',
-    name: 'Sovereign Self-Care',
+    name: 'Self-Managed',
+    tagline: 'No care plan.',
     monthly: 0,
     tone: 'emerald',
-    description:
-      'For IT professionals and tinkerers who want total hands-on control over their OS, backups, and thermal tuning.',
+    scope:
+      'You run your own server. No monitoring or included support; any help is billed at $150/hr.',
     features: [
-      { label: '100% Hardware & Data Ownership', included: true },
-      { label: 'Local OS Monitoring Dashboard', included: true },
-      { label: 'Full System Documentation', included: true },
-      { label: 'Remote Health Telemetry', included: false },
-      { label: 'Managed OS Security Patching', included: false },
+      'You run your own server.',
+      'No monitoring or included support.',
+      'Any help is billed at $150/hr.',
     ],
-    footnote: 'Included Free With All Hardware',
   },
   {
     id: 'sentinel',
+    aliases: [],
     option: 'Option 02',
-    name: 'Sentinel Managed Care',
+    name: 'Sentinel Server Care',
     monthly: 49,
     tone: 'cyan',
-    featured: true,
-    badge: 'Most Popular',
-    description:
-      'Proactive hardware health monitoring and client-gated patch management for single Desk Nodes or SOHO servers.',
+    scope:
+      'Automated health and drive monitoring with alerts, plus a monthly remote update window. No hands-on hours.',
     features: [
-      { label: 'Everything in Self-Care', included: true },
-      { label: '24/7 Read-Only Thermal & Disk Telemetry', included: true },
-      { label: 'Pre-Fail S.M.A.R.T. Drive Warnings', included: true },
-      { label: 'Client-Gated Remote Patching Tunnels', included: true },
-      { label: 'Priority Hardware Swap Dispatch', included: true },
+      'Automated health and drive monitoring with alerts.',
+      'A monthly remote update window.',
+      'No hands-on hours.',
     ],
-    cta: 'Add To Deployment',
   },
   {
     id: 'enterprise',
+    aliases: [],
     option: 'Option 03',
-    name: 'Enterprise Sovereign Care',
+    name: 'Enterprise Server Care',
     monthly: 149,
     tone: 'gold',
-    description:
-      'Full white-glove support for multi-node clusters, enterprise local LLM rigs, and high-availability ZFS vaults.',
+    scope:
+      'Everything in Sentinel, plus priority drive swap, up to 1 hr/mo remote hands-on (no rollover), and a quarterly backup-restore test. Beyond that, $150/hr.',
     features: [
-      { label: 'Everything in Sentinel Care', included: true },
-      { label: 'Multi-Node Cluster & IPMI Out-of-Band Care', included: true },
-      { label: 'Quarterly On-Site Physical Maintenance', included: true },
-      { label: '4-Hour Emergency Drive & Hardware Swap', included: true },
-      { label: 'Custom Local AI Model Pipeline Tuning', included: true },
+      'Everything in Sentinel.',
+      'Priority drive swap.',
+      'Up to 1 hr/mo remote hands-on (no rollover).',
+      'A quarterly backup-restore test.',
+      'Beyond that, $150/hr.',
     ],
-    cta: 'Inquire Enterprise Care',
   },
 ]
+
+export const NOT_SURE = 'Not sure'
+
+export function formatPlanPrice(monthly) {
+  return monthly === 0 ? '$0' : `$${monthly}/mo`
+}
+
+export function planOptionLabel(plan) {
+  const price = formatPlanPrice(plan.monthly)
+  if (plan.tagline) return `${plan.name} — ${plan.tagline} (${price})`
+  return `${plan.name} (${price})`
+}
+
+export function resolveCarePlanId(value) {
+  if (value == null) return null
+  const key = String(value).trim().toLowerCase()
+  if (!key) return null
+  for (const plan of CARE_PLANS) {
+    if (plan.id === key || plan.aliases.includes(key) || plan.name.toLowerCase() === key) {
+      return plan.id
+    }
+  }
+  return null
+}
+
+export function carePlanById(value) {
+  const id = resolveCarePlanId(value)
+  if (!id) return null
+  return CARE_PLANS.find((plan) => plan.id === id) || null
+}
+
+// Display name for quotes and form posts. Never returns a raw id.
+export function carePlanDisplayName(value) {
+  return carePlanById(value)?.name || null
+}

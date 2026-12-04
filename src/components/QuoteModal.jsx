@@ -1,11 +1,15 @@
 import React from 'react'
 import { Shield, X, Cpu, CheckCircle2 } from 'lucide-react'
 import { useForm, ValidationError } from '@formspree/react'
+import { carePlanDisplayName } from '../data/carePlans'
 
 export default function QuoteModal({ onClose, selectedConfig }) {
   const [state, handleSubmit] = useForm('xgawyenw')
 
   const isDeskNode = selectedConfig?.tier === 'Desk Node'
+  const maintenanceName = selectedConfig?.maintenance
+    ? carePlanDisplayName(selectedConfig.maintenance) || selectedConfig.maintenance
+    : 'N/A'
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex justify-center items-center p-4 overflow-y-auto">
@@ -61,7 +65,7 @@ export default function QuoteModal({ onClose, selectedConfig }) {
                   <div className="text-slate-400 grid grid-cols-2 gap-1 text-[10px]">
                     <div>Platform: <span className="text-slate-200 uppercase">Desk Node</span></div>
                     <div>Storage: <span className="text-slate-200">{selectedConfig.storage}</span></div>
-                    <div>Plan: <span className="text-amber-400">{selectedConfig.maintenance}</span></div>
+                    <div>Plan: <span className="text-amber-400">{maintenanceName}</span></div>
                     <div>Router: <span className="text-slate-200">{selectedConfig.router}</span></div>
                     <div>Smart Home: <span className="text-slate-200">{selectedConfig.smartHome}</span></div>
                     <div>SimpliSafe: <span className="text-slate-200">{selectedConfig.surveillance}</span></div>
@@ -70,7 +74,7 @@ export default function QuoteModal({ onClose, selectedConfig }) {
                   <div className="text-slate-400 grid grid-cols-2 gap-1 text-[10px]">
                     <div>Platform: <span className="text-slate-200 uppercase">{selectedConfig.tier}</span></div>
                     <div>Storage: <span className="text-slate-200">{selectedConfig.storage}</span></div>
-                    <div>Plan: <span className="text-amber-400 capitalize">{selectedConfig.maintenance}</span></div>
+                    <div>Plan: <span className="text-amber-400">{maintenanceName}</span></div>
                     <div className="col-span-2">Upgrades: <span className="text-slate-200">{selectedConfig.upgrades}</span></div>
                   </div>
                 )}
@@ -78,7 +82,7 @@ export default function QuoteModal({ onClose, selectedConfig }) {
                 {/* Hidden Inputs — still submitted via FormData on handleSubmit */}
                 <input type="hidden" name="Selected_Tier" value={selectedConfig.tier || 'N/A'} />
                 <input type="hidden" name="Storage_Capacity" value={selectedConfig.storage || 'N/A'} />
-                <input type="hidden" name="Maintenance_Plan" value={selectedConfig.maintenance || 'N/A'} />
+                <input type="hidden" name="Maintenance_Plan" value={maintenanceName} />
                 <input type="hidden" name="Estimated_Price" value={`$${selectedConfig.estimatedPrice?.toLocaleString()}` || 'N/A'} />
                 {selectedConfig.planOnly ? null : isDeskNode ? (
                   <>

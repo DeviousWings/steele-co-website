@@ -11,23 +11,23 @@ export default function Faq({ setActiveTab, onOpenQuote }) {
   const FAQS = [
     {
       q: "If you have remote access to maintain my server, can you see my files or AI prompts?",
-      a: "No. We separate system health (the hardware pipe) from user data (the encrypted payload). Your storage pools and databases are encrypted with keys that only you hold. Furthermore, remote access is disabled by default; you must manually toggle the encrypted tunnel open from your local dashboard whenever maintenance is scheduled."
+      a: "No. Care does not include access to your files or prompts. Self-Managed includes no monitoring or support. Sentinel Server Care is automated health and drive monitoring with alerts, plus a monthly remote update window, and it includes no hands-on hours. Enterprise Server Care adds priority drive swap, up to 1 hr/mo remote hands-on (no rollover), and a quarterly backup-restore test. Beyond that, help is $150/hr."
     },
     {
       q: "What happens if a hard drive fails on my on-premise server?",
-      a: "With Zero-Trust Managed Care, our outbound health telemetry alerts us to S.M.A.R.T. disk errors before the drive actually dies. Because your storage runs in a redundant ZFS array, zero data is lost. We dispatch a pre-configured replacement drive directly to your door or schedule an on-site hot-swap."
+      a: "Self-Managed includes no monitoring. Sentinel Server Care and Enterprise Server Care include automated health and drive monitoring with alerts. Enterprise Server Care also includes priority drive swap. That is the included response — not an on-site visit or unlimited replacement labor. Anything beyond the plan is $150/hr."
     },
     {
-      q: "Can I cancel Managed Care and maintain the server myself later?",
-      a: "Absolutely. You own the hardware outright from day one. There are no contract lock-ins or software kill-switches. If you decide to cancel care, we simply disconnect the health telemetry feed, hand over full root documentation, and your server continues running locally without interruption."
+      q: "Can I cancel care and maintain the server myself later?",
+      a: "Yes. You own the hardware. You can stop Sentinel Server Care or Enterprise Server Care and use Self-Managed instead. Self-Managed means you run your own server, with no monitoring or included support. Any help after that is $150/hr."
     },
     {
       q: "How do operating system and security patches get applied?",
-      a: "We test all OS and container updates in our lab environment first to ensure zero regressions. Once verified, we schedule a maintenance window with you, you enable the support tunnel, and we push the updates cleanly without taking down your core local services."
+      a: "Self-Managed does not include updates. Sentinel Server Care and Enterprise Server Care include a monthly remote update window, and Sentinel includes no hands-on hours. Enterprise Server Care adds up to 1 hr/mo remote hands-on, which does not roll over. Anything beyond that window is $150/hr."
     },
     {
       q: "Why pay for maintenance if I'm trying to avoid monthly subscriptions?",
-      a: "Cloud SaaS subscriptions charge you rent forever just to access software and harvest your data. Steele Co. Managed Care is optional human labor—like hiring a lawn care company or mechanic. You own the asset outright; you're simply paying for expert hands to keep the hardware running smoothly."
+      a: "You don't have to. Self-Managed is $0: you run your own server, with no monitoring or included support, and any help is $150/hr. Sentinel Server Care is $49/mo for automated health and drive monitoring with alerts, plus a monthly remote update window, and no hands-on hours. Enterprise Server Care is $149/mo and adds priority drive swap, up to 1 hr/mo remote hands-on (no rollover), and a quarterly backup-restore test. Time beyond that is $150/hr."
     },
     {
       q: "How does Steele Co. handle hardware warranties?",
@@ -48,7 +48,7 @@ export default function Faq({ setActiveTab, onOpenQuote }) {
           Frequently Asked Questions
         </h1>
         <p className="text-sm text-muted leading-relaxed max-w-2xl">
-          Everything you need to know about physical hardware ownership, encrypted local containment, and how our optional zero-trust maintenance model operates.
+          Everything you need to know about physical hardware ownership and what the optional server care plans do — and do not — include.
         </p>
       </div>
 
@@ -59,7 +59,7 @@ export default function Faq({ setActiveTab, onOpenQuote }) {
           <span>The Pipe vs. Payload Guarantee</span>
         </div>
         <p className="text-xs text-slate-300 leading-relaxed font-sans">
-          Steele Co. maintains a strict architectural separation between <strong>System Health</strong> (CPU temperatures, RAID array health, OS security patches) and <strong>User Data</strong> (files, databases, AI prompt history). We monitor hardware health only—your data remains encrypted under keys that never leave your premises.
+          Server care does not include access to your files. Monitoring exists only on Sentinel Server Care and Enterprise Server Care, and only as automated health and drive monitoring with alerts. Self-Managed includes no monitoring.
         </p>
       </div>
 

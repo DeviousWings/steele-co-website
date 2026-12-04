@@ -7,6 +7,7 @@ import {
   DESK_NODE_CARE,
   SIMPLISAFE_INSTALL,
 } from '../data/deskNodeData'
+import { carePlanDisplayName } from '../data/carePlans'
 import { STORAGE_REPRICE_NOTE } from '../data/storagePricing'
 
 export default function DeskNodeConfigurator({ onRequestQuote }) {
@@ -133,11 +134,10 @@ export default function DeskNodeConfigurator({ onRequestQuote }) {
                     : 'bg-obsidian border-hairline text-muted hover:border-muted'
                 }`}
               >
-                <div className="font-bold flex justify-between items-center gap-2">
-                  <span>{plan.label}</span>
-                  <span className="text-cyan text-[10px] font-mono">{plan.monthly === 0 ? '$0/mo' : `$${plan.monthly}/mo`}</span>
-                </div>
-                <div className="text-[10px] text-muted mt-1 leading-normal">{plan.desc}</div>
+                <div className="font-bold">{plan.name}</div>
+                <div className="text-cyan text-[10px] font-mono mt-0.5">{plan.monthly === 0 ? '$0/mo' : `$${plan.monthly}/mo`}</div>
+                {plan.tagline && <div className="text-[10px] text-gold mt-1">{plan.tagline}</div>}
+                <div className="text-[10px] text-muted mt-1 leading-normal">{plan.scope}</div>
               </button>
             ))}
           </div>
@@ -166,9 +166,10 @@ export default function DeskNodeConfigurator({ onRequestQuote }) {
             <div>
               <div className="text-xs text-cyan font-bold uppercase">Estimated Total Hardware Investment</div>
               <div className="text-3xl font-black text-white mt-1">±${calc.total.toLocaleString()}</div>
-              {care && care.monthly > 0 && (
+              {care && (
                 <div className="text-xs text-gold font-mono font-bold mt-1">
-                  + ${care.monthly}/mo ({care.label})
+                  {care.monthly === 0 ? '$0/mo' : `+ $${care.monthly}/mo`} ({care.name}
+                  {care.tagline ? ` — ${care.tagline}` : ''})
                 </div>
               )}
             </div>
@@ -191,7 +192,8 @@ export default function DeskNodeConfigurator({ onRequestQuote }) {
               <div className="flex justify-between border-b border-hairline/60 pb-1">
                 <span>Maintenance Service:</span>
                 <span className="font-bold text-gold">
-                  {care?.label} ({care?.monthly === 0 ? '$0/mo' : `$${care?.monthly}/mo`})
+                  {care?.name}
+                  {care?.tagline ? ` — ${care.tagline}` : ''} ({care?.monthly === 0 ? '$0/mo' : `$${care?.monthly}/mo`})
                 </span>
               </div>
               <div className="flex justify-between text-emerald">
@@ -223,7 +225,7 @@ export default function DeskNodeConfigurator({ onRequestQuote }) {
                   smartHome: selected.smartHome,
                   surveillance: simpliSafe,
                   storage: storageItem ? storageItem.label : 'None',
-                  maintenance: care?.label || 'Self-Managed (No Plan)',
+                  maintenance: carePlanDisplayName(care?.id) || carePlanDisplayName('none'),
                 },
                 calc.total,
               )
