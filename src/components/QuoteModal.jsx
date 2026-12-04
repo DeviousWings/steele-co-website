@@ -1,18 +1,56 @@
-import React from 'react'
+import { useState } from 'react'
 import { Shield, X, Cpu, CheckCircle2 } from 'lucide-react'
 import { useForm, ValidationError } from '@formspree/react'
 import { carePlanDisplayName } from '../data/carePlans'
 
+function formspreeMessage(errors) {
+  if (!errors) return ''
+  const formErrors = errors.getFormErrors?.() ?? []
+  const fieldErrors = errors.getAllFieldErrors?.() ?? []
+  return [
+    ...formErrors.map((error) => error.message),
+    ...fieldErrors.flatMap(([, list]) => list.map((error) => error.message)),
+  ]
+    .filter(Boolean)
+    .join(' ')
+}
+
 export default function QuoteModal({ onClose, selectedConfig }) {
   const [state, handleSubmit] = useForm('xgawyenw')
+  const [submitError, setSubmitError] = useState('')
 
   const isDeskNode = selectedConfig?.tier === 'Desk Node'
   const maintenanceName = selectedConfig?.maintenance
     ? carePlanDisplayName(selectedConfig.maintenance) || selectedConfig.maintenance
     : 'N/A'
+  const remoteError = formspreeMessage(state.errors)
+  const visibleError = submitError || remoteError
+
+  const onSubmit = async (event) => {
+    event.preventDefault()
+    const form = event.currentTarget
+    if (!(form instanceof HTMLFormElement)) {
+      setSubmitError('The quote could not be sent. Close this window and try again.')
+      return
+    }
+    if (!form.checkValidity()) {
+      setSubmitError('Please fill in your name, email, and what you want to store.')
+      form.reportValidity()
+      return
+    }
+    setSubmitError('')
+    try {
+      // Pass FormData, not the event. React clears currentTarget after the handler
+      // returns, and Formspree's event path then fails with no message.
+      await handleSubmit(new FormData(form))
+    } catch {
+      setSubmitError('The quote could not be sent. Please try again.')
+    }
+  }
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex justify-center items-center p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
+      <div className="min-h-full flex justify-center items-start sm:items-center p-4">
       <div className="bg-slate-900 border border-cyan-400 rounded-xl max-w-lg w-full p-6 space-y-6 shadow-[0_0_35px_rgba(0,229,255,0.25)] text-slate-200 my-8 relative pointer-events-auto">
 
         {/* Modal Header */}
@@ -36,7 +74,7 @@ export default function QuoteModal({ onClose, selectedConfig }) {
             <CheckCircle2 className="w-10 h-10 text-emerald-400" />
             <div className="font-bold text-white uppercase text-sm">Request Received</div>
             <p className="text-xs text-slate-400 leading-relaxed max-w-xs">
-              Your booking request has been submitted. No high-pressure sales calls — expect a direct response at the email you provided.
+              Your quote was sent. No high-pressure sales calls — expect a direct response at the email you provided.
             </p>
             <button
               type="button"
@@ -47,7 +85,7 @@ export default function QuoteModal({ onClose, selectedConfig }) {
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+          <form noValidate onSubmit={onSubmit} className="space-y-4 text-xs">
 
             {/* Visual Summary Box & Hidden Config Payload */}
             {selectedConfig && (
@@ -79,7 +117,8 @@ export default function QuoteModal({ onClose, selectedConfig }) {
                   </div>
                 )}
 
-                {/* Hidden Inputs — still submitted via FormData on handleSubmit */}
+                {/* Hidden Inputs — copied into FormData on submit */}
+                <input type="hidden" name="Form_Type" value="quote" />
                 <input type="hidden" name="Selected_Tier" value={selectedConfig.tier || 'N/A'} />
                 <input type="hidden" name="Storage_Capacity" value={selectedConfig.storage || 'N/A'} />
                 <input type="hidden" name="Maintenance_Plan" value={maintenanceName} />
@@ -97,6 +136,8 @@ export default function QuoteModal({ onClose, selectedConfig }) {
                 )}
               </div>
             )}
+
+            {!selectedConfig && <input type="hidden" name="Form_Type" value="quote" />}
 
             <p className="text-xs text-slate-400 leading-relaxed">
               Zero high-pressure sales calls. Fill out your details below to submit your custom build and installation booking request.
@@ -145,6 +186,12 @@ export default function QuoteModal({ onClose, selectedConfig }) {
               <ValidationError prefix="Message" field="message" errors={state.errors} className="text-alert text-[10px] mt-1 block" />
             </div>
 
+            {visibleError && (
+              <p role="alert" className="text-red-400 text-[11px] leading-relaxed">
+                {visibleError}
+              </p>
+            )}
+
             {/* Submit Button */}
             <button
               type="submit"
@@ -156,6 +203,7 @@ export default function QuoteModal({ onClose, selectedConfig }) {
           </form>
         )}
 
+      </div>
       </div>
     </div>
   )
