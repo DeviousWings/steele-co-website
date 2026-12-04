@@ -23,12 +23,13 @@ export default function Home({ setActiveTab }) {
             <span>LOCAL CYBERSECURITY & IT // NETWORK + PRIVATE SYSTEMS</span>
           </div>
 
-          <h1 className="text-3xl lg:text-5xl font-black tracking-tight leading-tight text-white">
+          <h1 className="text-3xl lg:text-5xl font-black tracking-tight leading-tight uppercase text-white">
             Your local cybersecurity & IT partner.
+            <br className="hidden sm:inline" />{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan via-white to-cyan">
+              We design, build, and maintain sovereign data infrastructure, on your property.
+            </span>
           </h1>
-          <p className="text-lg lg:text-xl text-slate-200 leading-relaxed">
-            We design, build, and maintain sovereign data infrastructure, on your property.
-          </p>
 
           <p className="text-muted text-base leading-relaxed">
             Steele TECH. is the local cybersecurity and IT resource that also designs and installs on-prem
